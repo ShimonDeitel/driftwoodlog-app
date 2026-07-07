@@ -1,0 +1,75 @@
+name: Driftwood Log
+options:
+  bundleIdPrefix: com.shimondeitel.driftwoodlog
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "W7Q885Q59C"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+targets:
+  DriftwoodLog:
+    type: application
+    platform: iOS
+    sources:
+      - path: DriftwoodLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.driftwoodlog
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: DriftwoodLog/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: "YES"
+        GENERATE_INFOPLIST_FILE: "NO"
+  DriftwoodLogTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DriftwoodLogTests
+      - path: DriftwoodLog.storekit
+    dependencies:
+      - target: DriftwoodLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.driftwoodlog.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+  DriftwoodLogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: DriftwoodLogUITests
+    dependencies:
+      - target: DriftwoodLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.driftwoodlog.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  DriftwoodLog:
+    build:
+      targets:
+        DriftwoodLog: all
+        DriftwoodLogTests: [test]
+        DriftwoodLogUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: DriftwoodLog.storekit
+    test:
+      config: Debug
+      storeKitConfiguration: DriftwoodLog.storekit
+      targets:
+        - DriftwoodLogTests
+        - DriftwoodLogUITests
+    archive:
+      config: Release

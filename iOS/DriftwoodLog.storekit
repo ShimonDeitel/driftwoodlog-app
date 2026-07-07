@@ -1,0 +1,42 @@
+{
+  "identifier": "driftwoodlog",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_askToBuyEnabled": false
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21500000",
+      "localizations": [],
+      "name": "Driftwood Log Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "driftwoodlog_pro_monthly",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Unlocks a photo gallery per find and rarity tagging.",
+              "displayName": "Driftwood Log Pro",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "driftwoodlog_pro_monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Driftwood Log Pro Monthly",
+          "subscriptionGroupID": "21500000",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
